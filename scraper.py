@@ -195,8 +195,26 @@ class Scraper:
         except Exception:                         # e.g. a "Super Hit" label covers the button
             btn.evaluate("el => el.click()")
 
+    def _confirm_rating(self, timeout_ms=2500):
+        """A-rated films show an 'Adult ... Cancel / Confirm' popup. Click Confirm so the page behind it
+        (dates, times, seat map) becomes usable again. Does nothing when there is no popup."""
+        p = self._tab()
+        for loc in (p.get_by_role("button", name=re.compile(r"^\s*confirm\s*$", re.I)),
+                    p.get_by_text(re.compile(r"^\s*confirm\s*$", re.I))):
+            try:
+                loc = loc.filter(visible=True)
+                loc.first.wait_for(state="visible", timeout=max(400, timeout_ms // 2))
+                loc.first.click(timeout=3000)
+                p.wait_for_timeout(800)
+                self.log("  (age-rating popup confirmed)")
+                return True
+            except Exception:
+                continue
+        return False
+
     def _wait_days(self):
         p = self._tab()
+        self._confirm_rating()
         try:
             p.wait_for_function("() => (%s)().length > 0" % JS_DAYS.strip(), timeout=20000)
         except Exception:
@@ -212,6 +230,7 @@ class Scraper:
         the visible time list to remain stable before returning.
         """
         p = self._tab()
+        self._confirm_rating(800)                # popup still open? it hides the dates from the page
         p.evaluate("""() => {
           try { window.__qfxDateChangeObserver?.disconnect(); } catch (e) {}
           window.__qfxDateLastMutation = 0;
@@ -355,6 +374,7 @@ class Scraper:
                 f"current page shows: {', '.join(available_times) or 'no times'}"
             )
         self._click_time(show["time"])
+        self._confirm_rating(1500)
         p.locator(".seat_cell").first.wait_for(timeout=20000)
         p.wait_for_timeout(5000)                           # let the seat colours finish rendering
         return self._screenshot(p, out_path)
