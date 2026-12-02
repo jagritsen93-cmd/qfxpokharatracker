@@ -93,7 +93,7 @@
    "date": "2026-12-02",
    "time": "03:45 PM",
    "fmt": "2D",
-   "fails": 0,
+   "fails": 1,
    "captures": [
     {
      "at": "2026-12-02T14:46:27",
@@ -209,7 +209,8 @@
       14
      ]
     }
-   ]
+   ],
+   "error": "Locator.wait_for: Timeout 30000ms exceeded."
   },
   {
    "key": "2026-12-02_1845_batulo-jun-nepali-love-story-drama",
@@ -218,7 +219,7 @@
    "date": "2026-12-02",
    "time": "06:45 PM",
    "fmt": "2D",
-   "fails": 0,
+   "fails": 1,
    "captures": [
     {
      "at": "2026-12-02T15:24:06",
@@ -256,7 +257,8 @@
      ],
      "sofa": null
     }
-   ]
+   ],
+   "error": "Locator.wait_for: Timeout 30000ms exceeded."
   },
   {
    "key": "2026-12-02_1900_ramayana-rise-of-legend-hindi-epic-mythological-adventure-drama-fantasy",
@@ -265,7 +267,7 @@
    "date": "2026-12-02",
    "time": "07:00 PM",
    "fmt": "3D",
-   "fails": 0,
+   "fails": 1,
    "captures": [
     {
      "at": "2026-12-02T15:24:22",
@@ -324,7 +326,8 @@
       14
      ]
     }
-   ]
+   ],
+   "error": "Locator.wait_for: Timeout 30000ms exceeded."
   }
  ]
 }
