@@ -148,7 +148,7 @@ function openMovie(slug) {
     const o = c && c.total ? Math.round(c.sold / c.total * 100) : 0;
     const mins = minsToStart(s);
     const st = mins > 0
-      ? (c ? "Tracking · " : "Upcoming · ") + "starts in " + Math.floor(mins / 60) + "h " + (mins % 60) + "m"
+      ? (c ? "Tracking" : "Upcoming")
       : c ? "Tracking finished" : "Not tracked";
     const prev = c && s.captures.length > 1
       ? c.sold - s.captures[s.captures.length - 2].sold : 0;
