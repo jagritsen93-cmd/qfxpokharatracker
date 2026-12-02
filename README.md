@@ -23,3 +23,8 @@ Your site: `https://YOUR-NAME.github.io/REPO-NAME/`
 Edit prices in `pricing.py`, timings in `config.py`.
 
 Successful original and annotated screenshots are retained in the `shots/` folder during a run and uploaded as a GitHub Actions artifact for 14 days. Download the artifact from the workflow run when you need to audit a capture. Locally, screenshots remain in `shots/` until you remove them.
+
+## View it on your PC (localhost)
+    python serve.py            # website only -> http://localhost:8000
+    python serve.py --track    # website + tracker running in the background
+On Windows you can double-click `run_local.bat`. Don't run this at the same time as the GitHub Action, or the two will conflict on `docs/data`.
