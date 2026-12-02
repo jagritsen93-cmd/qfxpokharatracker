@@ -78,6 +78,14 @@ async function load() {
 }
 
 const cleanTitle = t => String(t || "").split("\n")[0].split(" | ")[0].trim();
+// minutes until a show starts, from the real clock (show times are Nepal time, UTC+05:45)
+const minsToStart = s => {
+  const m = /^(\d{1,2}):(\d{2})\s*([AP]M)$/i.exec(String(s.time).trim());
+  if (!m) return 0;
+  let h = (+m[1]) % 12 + (/P/i.test(m[3]) ? 12 : 0);
+  const start = new Date(s.date + "T" + String(h).padStart(2, "0") + ":" + m[2] + ":00+05:45");
+  return Math.max(0, Math.round((start - Date.now()) / 60000));
+};
 const last = s => s.captures[s.captures.length - 1];
 const dayLabel = d => new Date(d + "T00:00").toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short"});
 const initials = t => t.split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
@@ -138,8 +146,9 @@ function openMovie(slug) {
   const body = r.list.slice().sort((a, b) => (a.date + a.key).localeCompare(b.date + b.key)).map(s => {
     const c = s.captures.length ? last(s) : null;
     const o = c && c.total ? Math.round(c.sold / c.total * 100) : 0;
-    const st = !c ? "Upcoming" : c.min > 0
-      ? "Starts in " + Math.floor(c.min / 60) + "h " + (c.min % 60) + "m"
+    const mins = minsToStart(s);
+    const st = mins > 0
+      ? (c ? "" : "Upcoming · ") + "Starts in " + Math.floor(mins / 60) + "h " + (mins % 60) + "m"
       : "Started";
     const prev = c && s.captures.length > 1
       ? c.sold - s.captures[s.captures.length - 2].sold : 0;
