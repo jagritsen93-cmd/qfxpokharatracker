@@ -79,7 +79,6 @@ async function load() {
 
 const cleanTitle = t => String(t || "").split("\n")[0].split(" | ")[0].trim();
 // minutes until a show starts, from the real clock (show times are Nepal time, UTC+05:45)
-const SHOW_LENGTH_MIN = 180; // assumed running time incl. ads; change if needed
 const minsToStart = s => {
   const m = /^(\d{1,2}):(\d{2})\s*([AP]M)$/i.exec(String(s.time).trim());
   if (!m) return 0;
@@ -149,8 +148,8 @@ function openMovie(slug) {
     const o = c && c.total ? Math.round(c.sold / c.total * 100) : 0;
     const mins = minsToStart(s);
     const st = mins > 0
-      ? (c ? "" : "Upcoming · ") + "Starts in " + Math.floor(mins / 60) + "h " + (mins % 60) + "m"
-      : -mins < SHOW_LENGTH_MIN ? "Started" : "Finished";
+      ? (c ? "Tracking · " : "Upcoming · ") + "starts in " + Math.floor(mins / 60) + "h " + (mins % 60) + "m"
+      : c ? "Tracking finished" : "Not tracked";
     const prev = c && s.captures.length > 1
       ? c.sold - s.captures[s.captures.length - 2].sold : 0;
     return "<tr><td>" + dayLabel(s.date) + " · " + esc(s.time) + (s.fmt ? " · " + esc(s.fmt) : "") + "</td><td>" +
