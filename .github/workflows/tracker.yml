@@ -1,4 +1,4 @@
-﻿name: tracker
+name: tracker
 
 on:
   schedule:
@@ -41,4 +41,15 @@ jobs:
           git config user.name "tracker-bot"
           git config user.email "tracker-bot@users.noreply.github.com"
           git add docs
-          git diff --cached --quiet || (git commit -m "data update" && git pull --rebase -q && git push)
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "data update"
+          # Retry: if someone else pushed meanwhile, replay our fresh data on top (ours wins on data conflicts)
+          for i in 1 2 3 4; do
+            git pull --rebase -X theirs -q && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "push failed" && exit 1

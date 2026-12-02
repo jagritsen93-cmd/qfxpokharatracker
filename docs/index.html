@@ -77,13 +77,14 @@ async function load() {
   }
 }
 
+const cleanTitle = t => String(t || "").split("\n")[0].split(" | ")[0].trim();
 const last = s => s.captures[s.captures.length - 1];
 const dayLabel = d => new Date(d + "T00:00").toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short"});
 const initials = t => t.split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 
 function poster(m) {
-  return m.poster ? '<img class="poster" src="' + esc(m.poster) + '" alt="' + esc(m.title) + '" loading="lazy">'
-                  : '<div class="poster">' + esc(initials(m.title)) + "</div>";
+  return m.poster ? '<img class="poster" src="' + esc(m.poster) + '" alt="' + esc(cleanTitle(m.title)) + '" loading="lazy">'
+                  : '<div class="poster">' + esc(initials(cleanTitle(m.title))) + "</div>";
 }
 
 function render() {
@@ -116,7 +117,7 @@ function render() {
     const occ = r.total ? Math.round(r.sold / r.total * 100) : 0;
     return '<div class="mv" data-s="' + esc(r.slug) + '">' + poster(r.m) + '<span class="rank">#' + (i + 1) + "</span>" +
       (r.recent ? '<span class="live" title="being tracked now"></span>' : "") +
-      '<div class="info"><h3>' + esc(r.m.title) + '</h3><div class="rev">NPR ' + n0(r.rev) + "</div>" +
+      '<div class="info"><h3>' + esc(cleanTitle(r.m.title)) + '</h3><div class="rev">NPR ' + n0(r.rev) + "</div>" +
       '<div class="meta">' + n0(r.sold) + " sold · " + r.list.length + (r.list.length === 1 ? " show" : " shows") + "</div>" +
       '<div class="bar"><i style="width:' + occ + '%"></i></div><div class="meta">' + occ + '% Occupancy</div></div></div>';
   }).join("") : '<p class="empty">No shows found for this date.</p>';
@@ -147,7 +148,7 @@ function openMovie(slug) {
       (c ? n0(c.revenue) : "-") + '</td><td class="g">' + (prev > 0 ? "+" + prev : "-") + "</td><td>" +
       (c ? spark(s.captures) : "") + "</td><td>" + st + "</td></tr>";
   }).join("");
-  $("#dlg").innerHTML = '<div class="dh">' + poster(r.m) + "<div class=\"movie-summary\"><h2>" + esc(r.m.title) +
+  $("#dlg").innerHTML = '<div class="dh">' + poster(r.m) + "<div class=\"movie-summary\"><h2>" + esc(cleanTitle(r.m.title)) +
     '</h2><div class="rev">Estimated NPR ' + n0(r.rev) + '</div><div class="meta">' + n0(r.sold) +
     " tickets sold · " + occ + '% occupancy</div><div class="modal-bar"><i style="width:' + occ +
     '%"></i></div></div>' +

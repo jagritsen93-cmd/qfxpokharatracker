@@ -296,6 +296,7 @@ class Scraper:
         cards, movies, shows = self._tab().evaluate(JS_CARDS), {}, []
         today = pricing.now().date()
         for c in cards:
+            c["title"] = datastore.clean_title(c["title"])
             if c["title"]:
                 movies.setdefault(datastore.slugify(c["title"]), {"title": c["title"], "poster_url": c["poster"]})
         self.log(f"found {len(movies)} movie(s): " + ", ".join(m["title"] for m in movies.values()))

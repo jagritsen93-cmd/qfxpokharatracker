@@ -2,9 +2,9 @@
  "date": "2026-12-02",
  "shows": [
   {
-   "key": "2026-12-02_1530_ka-kaa-ki-kii-nepali-drama",
-   "movie": "Ka Kaa Ki Kii\n\nNepali | Drama",
-   "slug": "ka-kaa-ki-kii-nepali-drama",
+   "key": "2026-12-02_1530_ka-kaa-ki-kii",
+   "movie": "Ka Kaa Ki Kii",
+   "slug": "ka-kaa-ki-kii",
    "date": "2026-12-02",
    "time": "03:30 PM",
    "fmt": "2D",
@@ -87,13 +87,13 @@
    ]
   },
   {
-   "key": "2026-12-02_1545_batulo-jun-nepali-love-story-drama",
-   "movie": "Batulo Jun\n\nNepali | Love Story,Drama",
-   "slug": "batulo-jun-nepali-love-story-drama",
+   "key": "2026-12-02_1545_batulo-jun",
+   "movie": "Batulo Jun",
+   "slug": "batulo-jun",
    "date": "2026-12-02",
    "time": "03:45 PM",
    "fmt": "2D",
-   "fails": 1,
+   "fails": 0,
    "captures": [
     {
      "at": "2026-12-02T14:46:27",
@@ -209,17 +209,16 @@
       14
      ]
     }
-   ],
-   "error": "Locator.wait_for: Timeout 30000ms exceeded."
+   ]
   },
   {
-   "key": "2026-12-02_1845_batulo-jun-nepali-love-story-drama",
-   "movie": "Batulo Jun\n\nNepali | Love Story,Drama",
-   "slug": "batulo-jun-nepali-love-story-drama",
+   "key": "2026-12-02_1845_batulo-jun",
+   "movie": "Batulo Jun",
+   "slug": "batulo-jun",
    "date": "2026-12-02",
    "time": "06:45 PM",
    "fmt": "2D",
-   "fails": 1,
+   "fails": 0,
    "captures": [
     {
      "at": "2026-12-02T15:24:06",
@@ -256,18 +255,53 @@
       222
      ],
      "sofa": null
+    },
+    {
+     "at": "2026-12-02T16:49:06",
+     "min": 115,
+     "sold": 71,
+     "available": 160,
+     "reserved": 0,
+     "total": 231,
+     "revenue": 17750,
+     "tiers": [
+      {
+       "name": "PLATINUM",
+       "price": 250,
+       "sold": 71,
+       "available": 160,
+       "reserved": 0,
+       "total": 231,
+       "revenue": 17750
+      }
+     ],
+     "quality": {
+      "status": "unverified",
+      "warnings": [],
+      "detected_blobs": {
+       "available": 160,
+       "reserved": 0,
+       "sold": 71,
+       "picked": 0
+      },
+      "tier_count": 1
+     },
+     "plat": [
+      71,
+      231
+     ],
+     "sofa": null
     }
-   ],
-   "error": "Locator.wait_for: Timeout 30000ms exceeded."
+   ]
   },
   {
-   "key": "2026-12-02_1900_ramayana-rise-of-legend-hindi-epic-mythological-adventure-drama-fantasy",
-   "movie": "Ramayana: Rise of Legend\n\nHindi | Epic Mythological,Adventure,Drama,Fantasy",
-   "slug": "ramayana-rise-of-legend-hindi-epic-mythological-adventure-drama-fantasy",
+   "key": "2026-12-02_1900_ramayana-rise-of-legend",
+   "movie": "Ramayana: Rise of Legend",
+   "slug": "ramayana-rise-of-legend",
    "date": "2026-12-02",
    "time": "07:00 PM",
    "fmt": "3D",
-   "fails": 1,
+   "fails": 0,
    "captures": [
     {
      "at": "2026-12-02T15:24:22",
@@ -325,9 +359,122 @@
       7,
       14
      ]
+    },
+    {
+     "at": "2026-12-02T15:47:31",
+     "min": 192,
+     "sold": 16,
+     "available": 343,
+     "reserved": 0,
+     "total": 359,
+     "revenue": 5630,
+     "tiers": [
+      {
+       "name": "PLATINUM",
+       "price": 330,
+       "sold": 0,
+       "available": 209,
+       "reserved": 0,
+       "total": 209,
+       "revenue": 0
+      },
+      {
+       "name": "SOFA",
+       "price": 380,
+       "sold": 7,
+       "available": 7,
+       "reserved": 0,
+       "total": 14,
+       "revenue": 2660
+      },
+      {
+       "name": "PLATINUM",
+       "price": 330,
+       "sold": 9,
+       "available": 127,
+       "reserved": 0,
+       "total": 136,
+       "revenue": 2970
+      }
+     ],
+     "quality": {
+      "status": "unverified",
+      "warnings": [],
+      "detected_blobs": {
+       "available": 343,
+       "reserved": 0,
+       "sold": 16,
+       "picked": 0
+      },
+      "tier_count": 3
+     },
+     "plat": [
+      9,
+      345
+     ],
+     "sofa": [
+      7,
+      14
+     ]
+    },
+    {
+     "at": "2026-12-02T16:49:22",
+     "min": 130,
+     "sold": 22,
+     "available": 337,
+     "reserved": 0,
+     "total": 359,
+     "revenue": 7610,
+     "tiers": [
+      {
+       "name": "PLATINUM",
+       "price": 330,
+       "sold": 3,
+       "available": 206,
+       "reserved": 0,
+       "total": 209,
+       "revenue": 990
+      },
+      {
+       "name": "SOFA",
+       "price": 380,
+       "sold": 7,
+       "available": 7,
+       "reserved": 0,
+       "total": 14,
+       "revenue": 2660
+      },
+      {
+       "name": "PLATINUM",
+       "price": 330,
+       "sold": 12,
+       "available": 124,
+       "reserved": 0,
+       "total": 136,
+       "revenue": 3960
+      }
+     ],
+     "quality": {
+      "status": "unverified",
+      "warnings": [],
+      "detected_blobs": {
+       "available": 337,
+       "reserved": 0,
+       "sold": 22,
+       "picked": 0
+      },
+      "tier_count": 3
+     },
+     "plat": [
+      15,
+      345
+     ],
+     "sofa": [
+      7,
+      14
+     ]
     }
-   ],
-   "error": "Locator.wait_for: Timeout 30000ms exceeded."
+   ]
   }
  ]
 }

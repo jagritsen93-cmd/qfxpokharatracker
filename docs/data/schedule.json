@@ -1,22 +1,26 @@
 {
- "discovered_at": "2026-12-02T15:21:42",
+ "discovered_at": "2026-12-02T16:48:50",
  "movies": {
-  "36-ko-aankada-nepali-drama": {
-   "title": "36 Ko Aankada\n\nNepali | Drama",
-   "poster": "posters/36-ko-aankada-nepali-drama.jpg"
+  "36-ko-aankada": {
+   "title": "36 Ko Aankada",
+   "poster": "posters/36-ko-aankada.jpg"
   },
-  "ka-kaa-ki-kii-nepali-drama": {
-   "title": "Ka Kaa Ki Kii\n\nNepali | Drama",
-   "poster": "posters/ka-kaa-ki-kii-nepali-drama.jpg"
+  "maatrubhumi-may-war-rest-in-peace": {
+   "title": "Maatrubhumi: May War Rest in Peace",
+   "poster": "posters/maatrubhumi-may-war-rest-in-peace.jpg"
   },
-  "batulo-jun-nepali-love-story-drama": {
-   "title": "Batulo Jun\n\nNepali | Love Story,Drama",
-   "poster": "posters/batulo-jun-nepali-love-story-drama.jpg"
+  "ka-kaa-ki-kii": {
+   "title": "Ka Kaa Ki Kii",
+   "poster": "posters/ka-kaa-ki-kii.jpg"
   },
-  "ramayana-rise-of-legend-hindi-epic-mythological-adventure-drama-fantasy": {
-   "title": "Ramayana: Rise of Legend\n\nHindi | Epic Mythological,Adventure,Drama,Fantasy",
-   "poster": "posters/ramayana-rise-of-legend-hindi-epic-mythological-adventure-drama-fantasy.jpg"
+  "batulo-jun": {
+   "title": "Batulo Jun",
+   "poster": "posters/batulo-jun.jpg"
+  },
+  "ramayana-rise-of-legend": {
+   "title": "Ramayana: Rise of Legend",
+   "poster": "posters/ramayana-rise-of-legend.jpg"
   }
  },
- "tried_at": "2026-12-02T15:34:55"
+ "tried_at": "2026-12-02T16:47:52"
 }

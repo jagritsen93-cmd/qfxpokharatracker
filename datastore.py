@@ -31,6 +31,13 @@ def _write(path, obj):
     os.replace(tmp, path)
 
 
+def clean_title(raw):
+    """QFX cards read 'Name\\n\\nNepali | Drama'. Keep only the movie name (first line)."""
+    lines = [l.strip() for l in str(raw).replace("\r", "").split("\n") if l.strip()]
+    name = lines[0] if lines else str(raw).strip()
+    return re.sub(r"\s+", " ", name.split(" | ")[0]).strip()
+
+
 def slugify(title):
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-") or "movie"
 
