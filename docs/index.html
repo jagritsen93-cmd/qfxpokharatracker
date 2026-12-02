@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Box Office Tracker</title>
+<title>Pokhara Box Office Tracker | QFX Trade Mall</title>
 <style>
 :root{--bg:#0f1115;--card:#181b22;--line:#2a2f3a;--text:#e8eaf0;--mute:#8b93a7;--gold:#ffb020;--ok:#35c07a;color-scheme:dark}
 @media (prefers-color-scheme:light){:root{--bg:#f4f5f8;--card:#fff;--line:#dfe3ea;--text:#171a21;--mute:#667085;--gold:#c77700;--ok:#12874f;color-scheme:light}}
@@ -35,7 +35,7 @@ dialog{background:var(--card);color:var(--text);border:1px solid var(--line);bor
 dialog::backdrop{background:rgba(0,0,0,.6)}
 .dh{display:flex;gap:16px;padding:18px;align-items:flex-start}
 .dh .poster{width:110px;aspect-ratio:2/3;border-radius:8px;font-size:30px;flex:none}
-.dh h2{margin:0 0 6px}
+.dh h2{margin:0 0 6px}.movie-summary{min-width:0;flex:1}.modal-bar{height:6px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:10px;max-width:260px}.modal-bar i{display:block;height:100%;background:var(--ok)}.section-title{font-size:15px;margin:0 0 10px}.tw table{min-width:620px}.tw td,.tw th{padding:10px 8px}
 .x{margin-left:auto;background:none;border:0;color:var(--mute);font-size:24px;cursor:pointer}
 .tw{overflow-x:auto;padding:0 18px 18px}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -47,7 +47,7 @@ td.g{color:var(--ok)}
 </head>
 <body>
 <header>
-  <div><h1>🎬 Box Office Tracker</h1><div class="sub" id="sub">loading…</div></div>
+  <div><h1>🎬 Pokhara Box Office Tracker</h1><div class="sub" id="sub">loading…</div></div>
   <select id="date" aria-label="Date"></select>
 </header>
 <main>
@@ -89,7 +89,7 @@ function poster(m) {
 function render() {
   const idx = S.idx;
   const ago = Math.max(0, Math.round((Date.now() - new Date(idx.updated + "+05:45")) / 60000));
-  $("#sub").textContent = idx.cinema + " · updated " + (ago < 1 ? "just now" : ago < 90 ? ago + " min ago" : Math.round(ago / 60) + " h ago");
+  $("#sub").textContent = "QFX Trade Mall · updated " + (ago < 1 ? "just now" : ago < 90 ? ago + " min ago" : Math.round(ago / 60) + " h ago");
   $("#date").innerHTML = '<option value="all">All time</option>' + idx.dates.slice().reverse()
     .map(d => '<option value="' + d + '">' + dayLabel(d) + (d === idx.today ? " (today)" : "") + "</option>").join("");
   $("#date").value = S.date;
@@ -109,10 +109,7 @@ function render() {
 
   const T = rows.reduce((a, r) => ({rev: a.rev + r.rev, sold: a.sold + r.sold, total: a.total + r.total,
                                     got: a.got + r.n, all: a.all + r.list.length}), {rev: 0, sold: 0, total: 0, got: 0, all: 0});
-  const warningCount = rows.reduce((a, r) => a + r.warnings, 0);
-  $("#stats").innerHTML = [["Estimated box office (NPR)", n0(T.rev)], ["Tickets sold (latest snapshots)", n0(T.sold)],
-    ["Shows captured", T.got + " / " + T.all], ["Occupancy (detected seats)", T.total ? Math.round(T.sold / T.total * 100) + "%" : "-"],
-    ["Captures flagged for review", n0(warningCount)]]
+  $("#stats").innerHTML = [["Estimated box office (NPR)", n0(T.rev)], ["Tickets sold", n0(T.sold)]]
     .map(([k, v]) => '<div class="stat"><span>' + k + "</span><b>" + v + "</b></div>").join("");
 
   $("#grid").innerHTML = rows.length ? rows.map((r, i) => {
@@ -121,8 +118,7 @@ function render() {
       (r.recent ? '<span class="live" title="being tracked now"></span>' : "") +
       '<div class="info"><h3>' + esc(r.m.title) + '</h3><div class="rev">NPR ' + n0(r.rev) + "</div>" +
       '<div class="meta">' + n0(r.sold) + " sold · " + r.list.length + (r.list.length === 1 ? " show" : " shows") + "</div>" +
-      '<div class="bar"><i style="width:' + occ + '%"></i></div><div class="meta">' + occ + "% of detected seats · " +
-      (r.warnings ? "⚠ " + r.warnings + " flagged capture(s)" : "No capture flags") + "</div></div></div>";
+      '<div class="bar"><i style="width:' + occ + '%"></i></div><div class="meta">' + occ + '% Occupancy</div></div></div>';
   }).join("") : '<p class="empty">No shows found for this date.</p>';
   S.rows = rows;
 }
@@ -139,22 +135,25 @@ function openMovie(slug) {
   if (!r) return;
   const occ = r.total ? Math.round(r.sold / r.total * 100) : 0;
   const body = r.list.slice().sort((a, b) => (a.date + a.key).localeCompare(b.date + b.key)).map(s => {
-    const c = s.captures.length ? last(s) : null, o = c && c.total ? Math.round(c.sold / c.total * 100) : 0;
-    const st = !c ? "waiting" : c.min > 0 ? Math.floor(c.min / 60) + "h " + (c.min % 60) + "m to go" : "started";
-    const prev = c && s.captures.length > 1 ? c.sold - s.captures[s.captures.length - 2].sold : 0;
-    const flags = c && c.quality && c.quality.warnings && c.quality.warnings.length ? c.quality.warnings.join(", ") : "None";
-    const tiers = c && c.tiers ? c.tiers.map(t => esc(t.name) + ": " + t.sold + "/" + t.total + " sold · NPR " + n0(t.revenue)).join("<br>") : "-";
-    return "<tr><td>" + dayLabel(s.date) + " · " + esc(s.time) + (s.fmt ? " · " + s.fmt : "") + "</td><td>" +
-      (c ? c.sold + " / " + c.total : "-") + "</td><td>" + (c ? o + "%" : "-") + "</td><td>" + (c ? n0(c.revenue) : "-") +
-      '</td><td class="g">' + (prev > 0 ? "+" + prev : "") + "</td><td>" + (c ? spark(s.captures) : "") + "</td><td>" + st +
-      '</td></tr><tr><td colspan="7" style="text-align:left;white-space:normal;color:var(--mute);font-size:12px">Last capture: ' +
-      (c ? esc(c.at.replace("T", " ")) : "Not captured") + " · Tier breakdown: " + tiers + " · Review flags: " + esc(flags) + "</td></tr>";
+    const c = s.captures.length ? last(s) : null;
+    const o = c && c.total ? Math.round(c.sold / c.total * 100) : 0;
+    const st = !c ? "Upcoming" : c.min > 0
+      ? "Starts in " + Math.floor(c.min / 60) + "h " + (c.min % 60) + "m"
+      : "Started";
+    const prev = c && s.captures.length > 1
+      ? c.sold - s.captures[s.captures.length - 2].sold : 0;
+    return "<tr><td>" + dayLabel(s.date) + " · " + esc(s.time) + (s.fmt ? " · " + esc(s.fmt) : "") + "</td><td>" +
+      (c ? n0(c.sold) : "-") + "</td><td>" + (c ? o + "%" : "-") + "</td><td>" +
+      (c ? n0(c.revenue) : "-") + '</td><td class="g">' + (prev > 0 ? "+" + prev : "-") + "</td><td>" +
+      (c ? spark(s.captures) : "") + "</td><td>" + st + "</td></tr>";
   }).join("");
-  $("#dlg").innerHTML = '<div class="dh">' + poster(r.m) + "<div><h2>" + esc(r.m.title) + '</h2><div class="rev">Estimated NPR ' + n0(r.rev) +
-    '</div><div class="meta">' + n0(r.sold) + " of " + n0(r.total) + " seats sold · " + occ + '% full</div></div>' +
+  $("#dlg").innerHTML = '<div class="dh">' + poster(r.m) + "<div class=\"movie-summary\"><h2>" + esc(r.m.title) +
+    '</h2><div class="rev">Estimated NPR ' + n0(r.rev) + '</div><div class="meta">' + n0(r.sold) +
+    " tickets sold · " + occ + '% occupancy</div><div class="modal-bar"><i style="width:' + occ +
+    '%"></i></div></div>' +
     '<button class="x" aria-label="Close" onclick="document.getElementById(\'dlg\').close()">×</button></div>' +
-    '<div class="tw"><p class="meta">Revenue is an estimate: detected sold seats × configured ticket prices. It is not confirmed cinema collection and may exclude discounts, complimentary tickets, vouchers, taxes or special pricing. Seat totals include only seats detected by screenshot colour analysis.</p><table><thead><tr><th>Show</th><th>Sold</th><th>Full</th><th>Est. NPR</th><th>New</th><th>Trend</th><th>Status</th></tr></thead><tbody>' +
-    body + "</tbody></table></div>";
+    '<div class="tw"><h3 class="section-title">Showtimes &amp; sales</h3><table><thead><tr><th>Showtime</th><th>Tickets sold</th><th>Occupancy</th><th>Est. NPR</th><th>New</th><th>Trend</th><th>Status</th></tr></thead><tbody>' +
+    (body || '<tr><td colspan="7">No showtime data available.</td></tr>') + "</tbody></table></div>";
   $("#dlg").showModal();
 }
 
