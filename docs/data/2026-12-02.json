@@ -1,0 +1,330 @@
+{
+ "date": "2026-12-02",
+ "shows": [
+  {
+   "key": "2026-12-02_1530_ka-kaa-ki-kii-nepali-drama",
+   "movie": "Ka Kaa Ki Kii\n\nNepali | Drama",
+   "slug": "ka-kaa-ki-kii-nepali-drama",
+   "date": "2026-12-02",
+   "time": "03:30 PM",
+   "fmt": "2D",
+   "fails": 0,
+   "captures": [
+    {
+     "at": "2026-12-02T14:46:13",
+     "min": 43,
+     "sold": 12,
+     "available": 219,
+     "reserved": 0,
+     "total": 231,
+     "revenue": 3000,
+     "tiers": [
+      {
+       "name": "PLATINUM",
+       "price": 250,
+       "sold": 12,
+       "available": 219,
+       "reserved": 0,
+       "total": 231,
+       "revenue": 3000
+      }
+     ],
+     "quality": {
+      "status": "unverified",
+      "warnings": [],
+      "detected_blobs": {
+       "available": 219,
+       "reserved": 0,
+       "sold": 12,
+       "picked": 0
+      },
+      "tier_count": 1
+     },
+     "plat": [
+      12,
+      231
+     ],
+     "sofa": null
+    },
+    {
+     "at": "2026-12-02T15:23:36",
+     "min": 6,
+     "sold": 12,
+     "available": 213,
+     "reserved": 0,
+     "total": 225,
+     "revenue": 3000,
+     "tiers": [
+      {
+       "name": "PLATINUM",
+       "price": 250,
+       "sold": 12,
+       "available": 213,
+       "reserved": 0,
+       "total": 225,
+       "revenue": 3000
+      }
+     ],
+     "quality": {
+      "status": "warning",
+      "warnings": [
+       "seat_total_changed"
+      ],
+      "detected_blobs": {
+       "available": 213,
+       "reserved": 0,
+       "sold": 12,
+       "picked": 0
+      },
+      "tier_count": 1
+     },
+     "plat": [
+      12,
+      225
+     ],
+     "sofa": null
+    }
+   ]
+  },
+  {
+   "key": "2026-12-02_1545_batulo-jun-nepali-love-story-drama",
+   "movie": "Batulo Jun\n\nNepali | Love Story,Drama",
+   "slug": "batulo-jun-nepali-love-story-drama",
+   "date": "2026-12-02",
+   "time": "03:45 PM",
+   "fmt": "2D",
+   "fails": 0,
+   "captures": [
+    {
+     "at": "2026-12-02T14:46:27",
+     "min": 58,
+     "sold": 39,
+     "available": 320,
+     "reserved": 0,
+     "total": 359,
+     "revenue": 9950,
+     "tiers": [
+      {
+       "name": "PLATINUM",
+       "price": 250,
+       "sold": 2,
+       "available": 207,
+       "reserved": 0,
+       "total": 209,
+       "revenue": 500
+      },
+      {
+       "name": "SOFA",
+       "price": 300,
+       "sold": 4,
+       "available": 10,
+       "reserved": 0,
+       "total": 14,
+       "revenue": 1200
+      },
+      {
+       "name": "PLATINUM",
+       "price": 250,
+       "sold": 33,
+       "available": 103,
+       "reserved": 0,
+       "total": 136,
+       "revenue": 8250
+      }
+     ],
+     "quality": {
+      "status": "unverified",
+      "warnings": [],
+      "detected_blobs": {
+       "available": 320,
+       "reserved": 0,
+       "sold": 39,
+       "picked": 0
+      },
+      "tier_count": 3
+     },
+     "plat": [
+      35,
+      345
+     ],
+     "sofa": [
+      4,
+      14
+     ]
+    },
+    {
+     "at": "2026-12-02T15:23:51",
+     "min": 21,
+     "sold": 47,
+     "available": 312,
+     "reserved": 0,
+     "total": 359,
+     "revenue": 11950,
+     "tiers": [
+      {
+       "name": "PLATINUM",
+       "price": 250,
+       "sold": 6,
+       "available": 203,
+       "reserved": 0,
+       "total": 209,
+       "revenue": 1500
+      },
+      {
+       "name": "SOFA",
+       "price": 300,
+       "sold": 4,
+       "available": 10,
+       "reserved": 0,
+       "total": 14,
+       "revenue": 1200
+      },
+      {
+       "name": "PLATINUM",
+       "price": 250,
+       "sold": 37,
+       "available": 99,
+       "reserved": 0,
+       "total": 136,
+       "revenue": 9250
+      }
+     ],
+     "quality": {
+      "status": "unverified",
+      "warnings": [],
+      "detected_blobs": {
+       "available": 312,
+       "reserved": 0,
+       "sold": 47,
+       "picked": 0
+      },
+      "tier_count": 3
+     },
+     "plat": [
+      43,
+      345
+     ],
+     "sofa": [
+      4,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2026-12-02_1845_batulo-jun-nepali-love-story-drama",
+   "movie": "Batulo Jun\n\nNepali | Love Story,Drama",
+   "slug": "batulo-jun-nepali-love-story-drama",
+   "date": "2026-12-02",
+   "time": "06:45 PM",
+   "fmt": "2D",
+   "fails": 0,
+   "captures": [
+    {
+     "at": "2026-12-02T15:24:06",
+     "min": 200,
+     "sold": 55,
+     "available": 167,
+     "reserved": 0,
+     "total": 222,
+     "revenue": 13750,
+     "tiers": [
+      {
+       "name": "PLATINUM",
+       "price": 250,
+       "sold": 55,
+       "available": 167,
+       "reserved": 0,
+       "total": 222,
+       "revenue": 13750
+      }
+     ],
+     "quality": {
+      "status": "unverified",
+      "warnings": [],
+      "detected_blobs": {
+       "available": 167,
+       "reserved": 0,
+       "sold": 55,
+       "picked": 0
+      },
+      "tier_count": 1
+     },
+     "plat": [
+      55,
+      222
+     ],
+     "sofa": null
+    }
+   ]
+  },
+  {
+   "key": "2026-12-02_1900_ramayana-rise-of-legend-hindi-epic-mythological-adventure-drama-fantasy",
+   "movie": "Ramayana: Rise of Legend\n\nHindi | Epic Mythological,Adventure,Drama,Fantasy",
+   "slug": "ramayana-rise-of-legend-hindi-epic-mythological-adventure-drama-fantasy",
+   "date": "2026-12-02",
+   "time": "07:00 PM",
+   "fmt": "3D",
+   "fails": 0,
+   "captures": [
+    {
+     "at": "2026-12-02T15:24:22",
+     "min": 215,
+     "sold": 16,
+     "available": 343,
+     "reserved": 0,
+     "total": 359,
+     "revenue": 5630,
+     "tiers": [
+      {
+       "name": "PLATINUM",
+       "price": 330,
+       "sold": 0,
+       "available": 209,
+       "reserved": 0,
+       "total": 209,
+       "revenue": 0
+      },
+      {
+       "name": "SOFA",
+       "price": 380,
+       "sold": 7,
+       "available": 7,
+       "reserved": 0,
+       "total": 14,
+       "revenue": 2660
+      },
+      {
+       "name": "PLATINUM",
+       "price": 330,
+       "sold": 9,
+       "available": 127,
+       "reserved": 0,
+       "total": 136,
+       "revenue": 2970
+      }
+     ],
+     "quality": {
+      "status": "unverified",
+      "warnings": [],
+      "detected_blobs": {
+       "available": 343,
+       "reserved": 0,
+       "sold": 16,
+       "picked": 0
+      },
+      "tier_count": 3
+     },
+     "plat": [
+      9,
+      345
+     ],
+     "sofa": [
+      7,
+      14
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 name: tracker
 on:
   schedule:
-    - cron: "*/10 2-16 * * *"      # every 10 min, 07:45-22:35 Nepal time (GitHub runs on UTC)
+    - cron: "*/10 * * * *"        # every 10 min; worker only tracks from 05:00 Nepal time
   workflow_dispatch:
 permissions:
   contents: write

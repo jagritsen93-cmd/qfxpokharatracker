@@ -16,7 +16,7 @@ If --discover finds nothing: `python worker.py --probe` and send me the `probe/`
 1. Create a **public** GitHub repo and upload this folder (or `git push` it).
 2. Settings -> Pages -> Deploy from branch -> `main` and folder `/docs`.
 3. Settings -> Actions -> General -> Workflow permissions -> **Read and write**.
-4. Actions tab -> `tracker` -> Run workflow. After that it runs by itself every 10 minutes (07:45-22:35 Nepal time).
+4. Actions tab -> `tracker` -> Run workflow. After that it checks every 10 minutes. Tracking begins at 05:00 Nepal time. Every visible show for today and tomorrow is captured every 10 minutes until that show starts; the listing is also refreshed every 10 minutes. GitHub Actions can start a scheduled run a little late, so exact minute timing is not guaranteed.
 
 Your site: `https://YOUR-NAME.github.io/REPO-NAME/`
 

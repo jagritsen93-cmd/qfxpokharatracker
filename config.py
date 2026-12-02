@@ -4,11 +4,10 @@ SITE_URL = "https://www.qfxcinemas.com/"
 TZ = "Asia/Kathmandu"          # all showtimes are Nepal time, wherever this runs (PC, GitHub...)
 
 # ---- Schedule ---------------------------------------------------------------
-START_BEFORE_MIN = 120    # start capturing a show this many minutes before it begins
-INTERVAL_MIN = 10         # ...then every N minutes
-AFTER_START_MIN = 15      # ...and keep going this long after it begins
-DISCOVER_EVERY_MIN = 180  # re-read movies + showtimes from the site every N minutes
-DISCOVER_DAYS = 2         # how many days ahead to look (today + tomorrow)
+TRACKING_START_HOUR = 5   # begin daily tracking at 05:00 Nepal time
+INTERVAL_MIN = 10         # capture each visible, not-yet-started show every N minutes
+DISCOVER_EVERY_MIN = 10   # refresh movie + showtime listings every N minutes
+DISCOVER_DAYS = 2         # discover today + tomorrow when QFX displays both
 
 # ---- Browser ----------------------------------------------------------------
 HEADLESS = True           # invisible. Use `python worker.py --once --show` to watch it

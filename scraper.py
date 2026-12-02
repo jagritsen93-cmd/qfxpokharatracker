@@ -65,19 +65,29 @@ JS_PITCH = r"""
 JS_CARDS = r"""
 () => {
   const out = [];
+  const generic = /^(movie poster|poster|image|now showing|buy now|book now|cinema|movie|select cinema|select movie|select date|select time)$/i;
+  const ignored = new Set(['u', 'ua', 'a', 'advance', 'super hit', 'nepali', 'english', 'hindi', 'drama', 'action', 'comedy', 'thriller', 'animation', 'adventure']);
   for (const a of document.querySelectorAll('article')) {
     if (a.offsetParent === null || a.querySelectorAll('.book_now_btn').length !== 1) continue;
     const img = a.querySelector('img');
-    const h = a.querySelector('h1,h2,h3,h4,h5,h6,[class*="title"],[class*="name"]');
+    const h = a.querySelector('h1,h2,h3,h4,h5,h6,[class*="movie_name"],[class*="movie-name"],[class*="movie_title"],[class*="movie-title"],[class*="title"]');
     const lines = (a.innerText || '').split('\n').map(s => s.trim()).filter(Boolean);
+    const valid = s => !!s && !generic.test(s.trim()) && !ignored.has(s.trim().toLowerCase()) && !/^now showing$/i.test(s.trim()) && !/^\d+(?:\.\d+)?$/.test(s.trim());
+
     let title = h ? (h.innerText || '').trim() : '';
-    if (!title && img && img.alt) title = img.alt.trim();
-    if (!title) title = lines.sort((x, y) => y.length - x.length)[0] || '';
+    if (!valid(title)) title = '';
+    if (!title && img && valid(img.alt || '')) title = img.alt.trim();
+    if (!title) {
+      // Prefer actual movie-name text from the card, not generic poster alt text or buttons.
+      const candidates = lines.filter(valid).filter(s => s.length >= 3 && !/\|/.test(s));
+      candidates.sort((x, y) => y.length - x.length);
+      title = candidates[0] || '';
+    }
     let poster = img ? (img.currentSrc || img.src || '') : '';
     if (poster.startsWith('data:')) poster = '';
     out.push({title, poster, text: lines.join(' | ').slice(0, 150)});
   }
-  return out;
+  return out.filter(c => c.title);
 }
 """
 JS_DAYS = r"""
@@ -194,13 +204,81 @@ class Scraper:
         return p.evaluate(JS_DAYS)
 
     def _click_day(self, day_text):
+        """Select a date and wait for QFX's asynchronous date change to finish.
+
+        A fixed sleep is unsafe here: React can leave the previous day's time
+        buttons in the DOM while the new date is loading. We require a DOM
+        mutation after the click, wait for the page to go quiet, then require
+        the visible time list to remain stable before returning.
+        """
         p = self._tab()
+        p.evaluate("""() => {
+          try { window.__qfxDateChangeObserver?.disconnect(); } catch (e) {}
+          window.__qfxDateLastMutation = 0;
+          window.__qfxDateChangeObserver = new MutationObserver(() => {
+            window.__qfxDateLastMutation = Date.now();
+          });
+          window.__qfxDateChangeObserver.observe(document.body, {
+            subtree: true, childList: true, attributes: true,
+            attributeFilter: ['class', 'aria-selected', 'aria-pressed']
+          });
+        }""")
+        clicked = False
         for name in dict.fromkeys([day_text, day_text.zfill(2), day_text.lstrip("0")]):
             loc = p.get_by_role("heading", name=name, exact=True).filter(visible=True)
             if loc.count():
                 loc.first.click()
-                return
-        raise RuntimeError(f"date {day_text} not shown on the page")
+                clicked = True
+                break
+        if not clicked:
+            raise RuntimeError(f"date {day_text} not shown on the page")
+
+        try:
+            p.wait_for_function("() => window.__qfxDateLastMutation > 0", timeout=10000)
+        except Exception:
+            # QFX may already have the first/default date selected. Accept that
+            # case only when the clicked date exposes an explicit selected state.
+            selected = loc.first.evaluate("""el => {
+              let n = el;
+              for (let i = 0; n && i < 5; i++, n = n.parentElement) {
+                const c = String(n.className || '').toLowerCase();
+                if (n.getAttribute('aria-selected') === 'true' ||
+                    n.getAttribute('aria-pressed') === 'true' ||
+                    /(active|selected|current)/.test(c)) return true;
+              }
+              return false;
+            }""")
+            if not selected:
+                raise RuntimeError(f"QFX did not update the page after selecting date {day_text}")
+            p.evaluate("() => { window.__qfxDateLastMutation = Date.now(); }")
+
+        # Wait until the date-switching DOM updates have been quiet for 800ms.
+        try:
+            p.wait_for_function(
+                "() => window.__qfxDateLastMutation > 0 && Date.now() - window.__qfxDateLastMutation >= 800",
+                timeout=15000,
+            )
+        except Exception:
+            raise RuntimeError(f"QFX date {day_text} kept changing; refusing possibly stale showtimes")
+        try:
+            p.wait_for_load_state("networkidle", timeout=5000)
+        except Exception:
+            pass
+
+        # Require the displayed time list to be identical across three reads.
+        previous = None
+        stable = 0
+        for _ in range(12):
+            current = p.evaluate(JS_TIMES)
+            if current == previous:
+                stable += 1
+                if stable >= 2:
+                    return
+            else:
+                stable = 0
+            previous = current
+            p.wait_for_timeout(350)
+        raise RuntimeError(f"Showtimes for date {day_text} did not stabilize; refusing stale results")
 
     def _click_time(self, t):
         p = self._tab()
@@ -230,7 +308,6 @@ class Scraper:
                     self.log(f'  {m["title"]}: no dates listed')
                 for d in days:
                     self._click_day(d)
-                    self._tab().wait_for_timeout(1200)
                     times = []
                     for t in self._tab().evaluate(JS_TIMES):
                         try:
@@ -267,8 +344,16 @@ class Scraper:
         self._click_buy(self._find_card(show["movie"]))
         self._wait_days()
         self._click_day(show["date"][-2:])
-        self._click_time(show["time"])
         p = self._tab()
+        # _click_day waits for QFX's date-change DOM updates and stable times.
+        # Verify the requested time is present before opening the seat map.
+        available_times = [datastore.norm_time(t) for t in p.evaluate(JS_TIMES)]
+        if show["time"] not in available_times:
+            raise RuntimeError(
+                f"showtime {show['time']} is not listed for {show['date']}; "
+                f"current page shows: {', '.join(available_times) or 'no times'}"
+            )
+        self._click_time(show["time"])
         p.locator(".seat_cell").first.wait_for(timeout=20000)
         p.wait_for_timeout(5000)                           # let the seat colours finish rendering
         return self._screenshot(p, out_path)

@@ -1,0 +1,27 @@
+{
+ "updated": "2026-12-02T15:25:57",
+ "today": "2026-12-02",
+ "cinema": "Pokhara",
+ "dates": [
+  "2026-12-02",
+  "2026-12-03"
+ ],
+ "movies": {
+  "36-ko-aankada-nepali-drama": {
+   "title": "36 Ko Aankada\n\nNepali | Drama",
+   "poster": "posters/36-ko-aankada-nepali-drama.jpg"
+  },
+  "ka-kaa-ki-kii-nepali-drama": {
+   "title": "Ka Kaa Ki Kii\n\nNepali | Drama",
+   "poster": "posters/ka-kaa-ki-kii-nepali-drama.jpg"
+  },
+  "batulo-jun-nepali-love-story-drama": {
+   "title": "Batulo Jun\n\nNepali | Love Story,Drama",
+   "poster": "posters/batulo-jun-nepali-love-story-drama.jpg"
+  },
+  "ramayana-rise-of-legend-hindi-epic-mythological-adventure-drama-fantasy": {
+   "title": "Ramayana: Rise of Legend\n\nHindi | Epic Mythological,Adventure,Drama,Fantasy",
+   "poster": "posters/ramayana-rise-of-legend-hindi-epic-mythological-adventure-drama-fantasy.jpg"
+  }
+ }
+}

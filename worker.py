@@ -25,37 +25,52 @@ def log(msg):
 
 
 # ------------------------------------------------------------------ what is due?
-def due_shows(now=None):
-    """Shows inside their capture window that have not been captured recently."""
+def tracking_active(now=None):
+    """Tracking starts at the configured local Nepal-time hour each day."""
     now = now or pricing.now()
+    return now.hour >= config.TRACKING_START_HOUR
+
+
+def due_shows(now=None):
+    """Capture every discovered show today/tomorrow every interval until its start."""
+    now = now or pricing.now()
+    if not tracking_active(now):
+        return []
+
     out = []
-    for d in (now - timedelta(days=1), now, now + timedelta(days=1)):
+    # QFX may expose tomorrow's listings before that day begins. Track them as
+    # soon as visible, alongside every remaining show today.
+    for d in (now, now + timedelta(days=1)):
         date = f"{d:%Y-%m-%d}"
         for s in ds.load_day(date)["shows"]:
             mins = (ds.show_start(s["date"], s["time"]) - now).total_seconds() / 60
-            if not (-config.AFTER_START_MIN <= mins <= config.START_BEFORE_MIN):
+            # A show is no longer tracked once its scheduled start time arrives.
+            if mins <= 0:
                 continue
-            if s.get("fails", 0) >= 4:                     # time listed but never opens: stop hammering it
+            if s.get("fails", 0) >= 4:  # time listed but repeatedly fails to open
                 continue
             if s["captures"]:
                 age = (now - datetime.fromisoformat(s["captures"][-1]["at"])).total_seconds() / 60
-                if age < max(1, config.INTERVAL_MIN - 3):
+                if age < config.INTERVAL_MIN:
                     continue
             out.append(s)
     return out
 
-
 def need_discover(now=None, force=False):
     now = now or pricing.now()
-    sched = ds.load_schedule()
-    age = lambda iso: (now - datetime.fromisoformat(iso)).total_seconds() / 60
     if force:
         return True
-    if sched.get("tried_at") and age(sched["tried_at"]) < 20:      # last attempt failed: wait before retrying
+    if not tracking_active(now):
+        return False
+
+    sched = ds.load_schedule()
+    age = lambda iso: (now - datetime.fromisoformat(iso)).total_seconds() / 60
+    # If discovery failed, avoid retrying every minute in --loop mode.
+    tried = sched.get("tried_at")
+    if tried and age(tried) < 3:
         return False
     at = sched.get("discovered_at")
     return not at or age(at) >= config.DISCOVER_EVERY_MIN
-
 
 # ------------------------------------------------------------------ one cycle
 def run_discovery(sc):
